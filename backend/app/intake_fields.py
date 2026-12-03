@@ -653,6 +653,42 @@ class UrgeInput(Intake):
     )
 
 
+class ArrivalProofInput(Intake):
+    '仓库在缺少到站凭证时登记到货补证回执，说明缺证原因并给出可入库数量与下一步（补证/办确认）。'
+    field_1: str = Field(
+        alias='纸单编号',
+        min_length=1,
+    )
+    field_2: str = Field(
+        alias='缺证原因',
+        min_length=1,
+    )
+    field_3: str | None = Field(
+        alias='受理号',
+        default=None,
+    )
+    field_4: str | None = Field(
+        alias='可入库数量',
+        default=None,
+    )
+    field_5: str | None = Field(
+        alias='待补数量',
+        default=None,
+    )
+    field_6: str | None = Field(
+        alias='下一步',
+        default=None,
+    )
+    field_7: str | None = Field(
+        alias='负责人',
+        default=None,
+    )
+    field_8: str | None = Field(
+        alias='备注说明',
+        default=None,
+    )
+
+
 PAYLOADS = {
     'shipment': ShipmentInput,
     'carrier': CarrierInput,
@@ -672,4 +708,5 @@ PAYLOADS = {
     'return_goods': ReturnGoodsInput,
     'performance': PerformanceInput,
     'urge': UrgeInput,
+    'arrival_proof': ArrivalProofInput,
 }
